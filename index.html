@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE FAMOUS MARKET - CMNTYPLX | CORNMAN Complete Business Strategy</title>
+    <meta name="description" content="THE FAMOUS MARKET CMNTYPLX - Complete business strategy for CORNMAN gourmet street corn and urban dessert culture in Kuala Lumpur">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #000000;
+            --neon-green: #00ff41;
+            --electric-green: #39ff14;
+            --dark-green: #00cc33;
+            --pure-white: #ffffff;
+            --gray-900: #0a0a0a;
+            --gray-800: #141414;
+            --gray-700: #1a1a1a;
+            --gray-600: #262626;
+            --text-primary: #ffffff;
+            --text-secondary: #b3b3b3;
+            --text-tertiary: #666666;
+            --gradient-primary: linear-gradient(135deg, #00ff41 0%, #39ff14 100%);
+            --gradient-dark: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+            --shadow-neon: 0 0 20px rgba(0, 255, 65, 0.3);
+            --shadow-intense: 0 0 40px rgba(0, 255, 65, 0.6);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--neon-green);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            text-shadow: var(--shadow-neon);
+            letter-spacing: -1px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--neon-green);
+            text-shadow: var(--shadow-neon);
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, rgba(0, 255, 65, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--neon-green);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            line-height: 0.9;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0.2;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 1.1s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            color: var(--text-tertiary);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 1.4s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1.7s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: var(--primary-black);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-neon);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-intense);
+        }
+
+        .cta-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+        }
+
+        .cta-secondary:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            text-shadow: var(--shadow-neon);
+            box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.1);
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeIn 2s ease-out 2s both;
+        }
+
+        .scroll-text {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .scroll-arrow {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--neon-green), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(10px); }
+        }
+
+        /* Common Section Styles */
+        .section {
+            padding: 8rem 0;
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-header.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--neon-green);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Strategy Section */
+        .strategy {
+            background: var(--gray-900);
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .strategy-card {
+            background: var(--gray-800);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .strategy-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .strategy-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 65, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), var(--shadow-neon);
+        }
+
+        .strategy-card:hover::before {
+            opacity: 1;
+        }
+
+        .strategy-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-black);
+        }
+
+        .strategy-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .strategy-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .strategy-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .strategy-list li::before {
+            content: '▶';
+            color: var(--neon-green);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Products Section */
+        .products {
+            background: var(--primary-black);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--gray-800);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .product-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 255, 65, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 255, 65, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), var(--shadow-neon);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .product-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .product-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .order-btn {
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .order-btn:hover {
+            background: var(--neon-green);
+            color: var(--primary-black);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--gray-900);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .about-content.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--neon-green);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .about-visual {
+            position: relative;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+
+        .about-visual.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .visual-card {
+            background: var(--gray-800);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(0, 255, 65, 0.1), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .visual-card:hover::before {
+            opacity: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary-black);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: start;
+        }
+
+        .contact-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .contact-content.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-form {
+            background: var(--gray-800);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+        }
+
+        .contact-form.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--gray-700);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 0 3px rgba(0, 255, 65, 0.1);
+        }
+
+        .contact-info {
+            space-y: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 255, 65, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-black);
+            flex-shrink: 0;
+        }
+
+        .contact-text strong {
+            color: var(--neon-green);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .deployment-zones {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(0, 255, 65, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+        }
+
+        .deployment-zones h4 {
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-black);
+            border-top: 1px solid rgba(0, 255, 65, 0.1);
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--gray-800);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-link:hover {
+            background: var(--neon-green);
+            color: var(--primary-black);
+            border-color: var(--neon-green);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-neon);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 1200px) {
+            .nav-container,
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+            
+            .cursor, .cursor-follower {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button,
+            .cta-secondary {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-visual {
+                order: -1;
+                transform: translateY(50px);
+            }
+
+            .about-visual.animate {
+                transform: translateY(0);
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-grid,
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-card,
+            .strategy-card {
+                padding: 2rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+
+            .section-badge,
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .product-grid,
+            .strategy-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-card,
+            .strategy-card {
+                padding: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--gradient-primary);
+            color: var(--primary-black);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-neon);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.15.0"
+  }
+}
+</script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">THE FAMOUS MARKET</div>
+                <div class="logo-subtitle">CRNMN • KL</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#products">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="particles"></div>
+        
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-bolt"></i>
+                COMPLETE BUSINESS STRATEGY • KL
+            </div>
+            
+            <h1>
+                <span class="highlight">CORNMAN</span><br>
+                BUSINESS BLUEPRINT
+            </h1>
+            
+            <p class="tagline">THE FAMOUS MARKET • COMPLETE STRATEGY</p>
+            <p class="subtitle">
+                From mobile street corn to comprehensive business empire. Strategic roadmap for Malaysian food industry domination.
+            </p>
+            
+            <div class="hero-cta">
+                <a href="#strategy" class="cta-button">
+                    <i class="fas fa-chart-line"></i>
+                    View Strategy
+                </a>
+                <a href="#products" class="cta-secondary">
+                    <i class="fas fa-play"></i>
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-text">Scroll Down</div>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Business Strategy Section -->
+    <section id="strategy" class="section strategy">
+        <div class="container">
+            <div class="section-header" data-animate>
+                <div class="section-badge">Business Strategy</div>
+                <h2>COMPLETE BUSINESS ROADMAP</h2>
+                <p class="section-subtitle">
+                    Comprehensive strategic framework covering all aspects from operations to market expansion, digital presence to financial planning.
+                </p>
+            </div>
+            
+            <div class="strategy-grid">
+                <!-- Business Model & Structure -->
+                <div class="strategy-card" data-animate data-delay="0">
+                    <div class="strategy-icon">🏢</div>
+                    <h3>Business Model & Structure</h3>
+                    <p>Foundational framework and operational structure for sustainable growth.</p>
+                    <ul class="strategy-list">
+                        <li>Legal and Regulatory Requirements</li>
+                        <li>Revenue Model & Services</li>
+                        <li>Manufacturing Equipment</li>
+                        <li>Quality Control Standards</li>
+                        <li>Supplier Network Development</li>
+                    </ul>
+                </div>
+
+                <!-- Mobile Vending & Delivery -->
+                <div class="strategy-card" data-animate data-delay="100">
+                    <div class="strategy-icon">🚲</div>
+                    <h3>Mobile Operations</h3>
+                    <p>Strategic mobile vending and delivery network across Kuala Lumpur.</p>
+                    <ul class="strategy-list">
+                        <li>Mobile Vending at Strategic Locations</li>
+                        <li>Food Truck Operations</li>
+                        <li>Route Optimization</li>
+                        <li>Location Analytics</li>
+                        <li>Mobile POS Systems</li>
+                    </ul>
+                </div>
+
+                <!-- Digital Presence -->
+                <div class="strategy-card" data-animate data-delay="200">
+                    <div class="strategy-icon">📱</div>
+                    <h3>Digital Strategy</h3>
+                    <p>Comprehensive digital ecosystem for brand awareness and customer engagement.</p>
+                    <ul class="strategy-list">
+                        <li>Social Media Engagement</li>
+                        <li>E-commerce Platform</li>
+                        <li>Mobile App Development</li>
+                        <li>Digital Marketing Campaigns</li>
+                        <li>Influencer Partnerships</li>
+                    </ul>
+                </div>
+
+                <!-- Products and Services -->
+                <div class="strategy-card" data-animate data-delay="300">
+                    <div class="strategy-icon">🌽</div>
+                    <h3>Product Innovation</h3>
+                    <p>Diverse product portfolio and service offerings for market penetration.</p>
+                    <ul class="strategy-list">
+                        <li>Core Menu Items</li>
+                        <li>Seasonal Specialties</li>
+                        <li>Catering Services</li>
+                        <li>Corporate Partnerships</li>
+                        <li>Event Catering</li>
+                    </ul>
+                </div>
+
+                <!-- Financial Planning -->
+                <div class="strategy-card" data-animate data-delay="400">
+                    <div class="strategy-icon">💰</div>
+                    <h3>Financial Framework</h3>
+                    <p>Comprehensive financial planning and investment strategy for growth.</p>
+                    <ul class="strategy-list">
+                        <li>Cost Management</li>
+                        <li>Revenue Optimization</li>
+                        <li>Investment Planning</li>
+                        <li>Cash Flow Management</li>
+                        <li>Expansion Funding</li>
+                    </ul>
+                </div>
+
+                <!-- Operations and Supply Chain -->
+                <div class="strategy-card" data-animate data-delay="500">
+                    <div class="strategy-icon">⚙️</div>
+                    <h3>Operations Excellence</h3>
+                    <p>Streamlined operations and supply chain for maximum efficiency.</p>
+                    <ul class="strategy-list">
+                        <li>Inventory Management</li>
+                        <li>Quality Assurance</li>
+                        <li>Staff Training Programs</li>
+                        <li>Process Optimization</li>
+                        <li>Technology Integration</li>
+                    </ul>
+                </div>
+
+                <!-- Marketing & Growth -->
+                <div class="strategy-card" data-animate data-delay="600">
+                    <div class="strategy-icon">📈</div>
+                    <h3>Marketing & Growth</h3>
+                    <p>Strategic marketing initiatives and growth hacking for rapid expansion.</p>
+                    <ul class="strategy-list">
+                        <li>Brand Development</li>
+                        <li>Customer Acquisition</li>
+                        <li>Market Penetration</li>
+                        <li>Community Engagement</li>
+                        <li>Partnership Development</li>
+                    </ul>
+                </div>
+
+                <!-- Social Responsibility -->
+                <div class="strategy-card" data-animate data-delay="700">
+                    <div class="strategy-icon">🌱</div>
+                    <h3>Social Impact</h3>
+                    <p>Building community connections and social responsibility initiatives.</p>
+                    <ul class="strategy-list">
+                        <li>Community Engagement</li>
+                        <li>Local Sourcing</li>
+                        <li>Environmental Sustainability</li>
+                        <li>Youth Development Programs</li>
+                        <li>Cultural Preservation</li>
+                    </ul>
+                </div>
+
+                <!-- Technology Innovation -->
+                <div class="strategy-card" data-animate data-delay="800">
+                    <div class="strategy-icon">🚀</div>
+                    <h3>Technology Integration</h3>
+                    <p>Cutting-edge technology adoption for competitive advantage.</p>
+                    <ul class="strategy-list">
+                        <li>POS System Integration</li>
+                        <li>Customer Analytics</li>
+                        <li>Automation Solutions</li>
+                        <li>Digital Payment Systems</li>
+                        <li>AI-Powered Insights</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section products">
+        <div class="container">
+            <div class="section-header" data-animate>
+                <div class="section-badge">Street Menu</div>
+                <h2>CORNMAN MENU</h2>
+                <p class="section-subtitle">
+                    Fresh corn, creative preparations, authentic Malaysian flavors. 
+                    Every cup crafted fresh on our mobile setup across KL.
+                </p>
+            </div>
+            
+            <div class="product-grid">
+                <div class="product-card" data-animate data-delay="0">
+                    <div class="product-header">
+                        <div>
+                            <h3>SIGNATURE CORNMAN</h3>
+                        </div>
+                        <div class="product-icon">🌽</div>
+                    </div>
+                    <p>Classic Malaysian-style corn cup with butter, condensed milk, and our signature seasoning. The original that started our mobile journey.</p>
+                    <div class="product-footer">
+                        <div class="price">RM 8.00</div>
+                        <button class="order-btn" data-product="Signature Cornman">Order Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-animate data-delay="100">
+                    <div class="product-header">
+                        <div>
+                            <h3>SPICY THAI FUSION</h3>
+                        </div>
+                        <div class="product-icon">🌶️</div>
+                    </div>
+                    <p>Thai-inspired street corn with lime, fish sauce, chili flakes, and peanuts. East meets street in every explosive bite.</p>
+                    <div class="product-footer">
+                        <div class="price">RM 9.50</div>
+                        <button class="order-btn" data-product="Spicy Thai Fusion">Order Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-animate data-delay="200">
+                    <div class="product-header">
+                        <div>
+                            <h3>CHEESE OVERLOAD</h3>
+                        </div>
+                        <div class="product-icon">🧀</div>
+                    </div>
+                    <p>Double cheese blend with herbs and black pepper. For the cheese lovers who go all in - no compromise, no limits.</p>
+                    <div class="product-footer">
+                        <div class="price">RM 10.00</div>
+                        <button class="order-btn" data-product="Cheese Overload">Order Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-animate data-delay="300">
+                    <div class="product-header">
+                        <div>
+                            <h3>DESSERT CUP MAGIC</h3>
+                        </div>
+                        <div class="product-icon">🍨</div>
+                    </div>
+                    <p>Sweet corn kernels with condensed milk, ice cream, and colorful toppings. Street dessert perfection that bridges cultures.</p>
+                    <div class="product-footer">
+                        <div class="price">RM 7.50</div>
+                        <button class="order-btn" data-product="Dessert Cup Magic">Order Now</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-animate data-delay="400">
+                    <div class="product-header">
+                        <div>
+                            <h3>CMNTYPLX SPECIAL</h3>
+                        </div>
+                        <div class="product-icon">⭐</div>
+                    </div>
+                    <p>Our rotating weekly special featuring seasonal ingredients and creative combinations. Always evolving, always surprising.</p>
+                    <div class="product-footer">
+                        <div class="price">Market Price</div>
+                        <button class="order-btn" data-product="CMNTYPLX Special">Ask Us</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-animate data-delay="500">
+                    <div class="product-header">
+                        <div>
+                            <h3>BULK CATERING</h3>
+                        </div>
+                        <div class="product-icon">🎪</div>
+                    </div>
+                    <p>Perfect for events, parties, or corporate catering. Let us bring the street food experience and hustle energy to your event.</p>
+                    <div class="product-footer">
+                        <div class="price">From RM 5.50/pcs</div>
+                        <button class="order-btn" data-product="Bulk Catering">Contact Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content" data-animate>
+                    <div class="section-badge">Our Story</div>
+                    <h2>FROM VISION TO REALITY</h2>
+                    <h3>Registered March 2025 • Rolling Strong</h3>
+                    
+                    <p>THE FAMOUS MARKET officially launched as a registered business in <strong>March 2025</strong>, bringing our CORNMAN mobile corn operation to the streets of Kuala Lumpur. What started as a dream has become a legitimate, licensed food business with comprehensive strategic planning.</p>
+                    
+                    <p>Operating from our base at <strong>Taman Sri Gombak</strong>, we've built a modern mobile cart operation that serves premium street corn across KL's busiest areas. Our CORNMAN bike brings <strong>gourmet corn experiences</strong> directly to where people gather, backed by solid business strategy and operational excellence.</p>
+                    
+                    <p>We're not just selling corn – we're building an empire. Every cup is crafted with <strong>fresh ingredients, creative flavors, and authentic Malaysian street food culture</strong>, while every business decision is backed by data-driven strategy and comprehensive market analysis.</p>
+                    
+                    <p><strong>This is registered. This is professional. This is the strategic future of Malaysian street food.</strong></p>
+                </div>
+                
+                <div class="about-visual" data-animate>
+                    <div class="visual-card">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="500">0</div>
+                                <div class="stat-label">Strategic Touchpoints</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="15">0</div>
+                                <div class="stat-label">Business Modules</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="1000">0</div>
+                                <div class="stat-label">Revenue Projections</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" data-count="25">0</div>
+                                <div class="stat-label">Market Locations</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(0, 255, 65, 0.1);">
+                            <h4 style="color: var(--neon-green); margin-bottom: 1rem; font-size: 1.1rem;">Strategic Registration</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                                <strong>Registration No:</strong> 202503070296 (003708739-D)<br>
+                                <strong>Licensed for:</strong> Food & Beverage + Strategic Consulting<br>
+                                <strong>Status:</strong> Active & Strategically Operational since March 2025<br>
+                                <strong>Scope:</strong> Comprehensive business development framework
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-content" data-animate>
+                    <div class="section-badge">Get In Touch</div>
+                    <h2>CONNECT WITH THE STRATEGY</h2>
+                    
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-text">
+                                <strong>Business WhatsApp</strong>
+                                +60 11-6844 4656<br>
+                                <span style="color: var(--text-tertiary); font-size: 0.9rem;">Orders, partnerships & strategic consultations</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <strong>Strategic Email</strong>
+                                thisisthefamousmarket@gmail.com<br>
+                                <span style="color: var(--text-tertiary); font-size: 0.9rem;">Business strategy & partnership inquiries</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <strong>Strategic Base</strong>
+                                Taman Sri Gombak, KL<br>
+                                <span style="color: var(--text-tertiary); font-size: 0.9rem;">Operations center + mobile deployment</span>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <strong>Strategic Hours</strong>
+                                24/7 Strategy • 6PM-12AM Operations<br>
+                                <span style="color: var(--text-tertiary); font-size: 0.9rem;">Always planning, always executing</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="deployment-zones">
+                        <h4>
+                            <i class="fas fa-chart-line" style="margin-right: 0.5rem;"></i>
+                            Strategic Deployment Zones
+                        </h4>
+                        <div class="zones-grid">
+                            <div>📍 University Districts (Student Markets)</div>
+                            <div>📍 Business Centers (Corporate Lunch)</div>
+                            <div>📍 Night Markets (Cultural Integration)</div>
+                            <div>📍 Events & Festivals (Brand Activation)</div>
+                            <div>📍 Residential Areas (Community Building)</div>
+                            <div>📍 Digital Platforms (Online Presence)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form" data-animate>
+                    <h3 style="color: var(--text-primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Strategic Partnership Inquiry</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name / Organization</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone (Optional)</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Strategic Inquiry</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us about your partnership ideas, strategic collaboration opportunities, investment interests, or how we can work together to dominate the Malaysian street food scene!" required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-rocket"></i>
+                            Launch Partnership
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://wa.me/60116844656" class="social-link" title="WhatsApp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+                
+                <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    &copy; 2025 THE FAMOUS MARKET SDN BHD. All rights reserved.
+                </p>
+                <p style="font-size: 0.9rem; color: var(--text-tertiary);">
+                    CORNMAN • CMNTYPLX • Built on Strategy, Powered by Execution
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    cursorFollower.style.left = e.clientX - 20 + 'px';
+                    cursorFollower.style.top = e.clientY - 20 + 'px';
+                }, 100);
+            });
+
+            // Cursor interactions
+            document.querySelectorAll('a, button').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(1.5)';
+                    cursorFollower.style.transform = 'scale(1.5)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursorFollower.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Particles Animation
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    
+                    // Counter animation for stats
+                    if (entry.target.querySelector('[data-count]')) {
+                        animateCounters(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter Animation
+        function animateCounters(container) {
+            const counters = container.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current);
+                }, 16);
+            });
+        }
+
+        // Product Card Stagger Animation
+        document.querySelectorAll('.product-card[data-animate], .strategy-card[data-animate]').forEach((card, index) => {
+            const delay = parseInt(card.getAttribute('data-delay')) || 0;
+            card.style.transitionDelay = delay + 'ms';
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Active link highlighting
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= (sectionTop - 200)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing Strategy...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Strategic Partnership Initiated!';
+                showNotification('🚀 Strategic Partnership Inquiry Submitted Successfully!');
+                this.reset();
+                
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 3000);
+            }, 2000);
+        });
+
+        // WhatsApp Integration
+        document.querySelectorAll('.order-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.getAttribute('data-product');
+                let message;
+                
+                if (productName === 'Bulk Catering') {
+                    message = `Hi THE FAMOUS MARKET! I'm interested in discussing bulk catering and strategic partnership opportunities for ${productName}. Can we explore business collaboration possibilities?`;
+                } else if (productName === 'CMNTYPLX Special') {
+                    message = `Hi THE FAMOUS MARKET! I'm curious about the ${productName} and would like to know what's currently available. Can you tell me about today's special offerings and strategic partnerships?`;
+                } else {
+                    message = `Hi THE FAMOUS MARKET! I'm interested in ordering ${productName} from CORNMAN. Can you help me with details, current strategic locations, and partnership opportunities?`;
+                }
+                
+                const whatsappUrl = `https://wa.me/60116844656?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 4000);
+        }
+
+        // Enhanced Loading Animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                // Show welcome notification
+                setTimeout(() => {
+                    showNotification('🚀 Strategic Business Framework Loaded Successfully!');
+                }, 2000);
+            }, 100);
+        });
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+            
+            // Add strategic glow effect on scroll
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            const glowIntensity = scrollPercent * 0.3;
+            
+            document.documentElement.style.setProperty('--scroll-glow', `0 0 ${20 + glowIntensity * 80}px rgba(0, 255, 65, ${0.1 + glowIntensity * 0.2})`);
+        });
+
+        // Enhanced Hover Effects for Cards
+        document.querySelectorAll('.strategy-card, .product-card, .contact-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 768) {
+                    this.style.transform = 'translateY(-10px) rotateX(5deg)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (window.innerWidth > 768) {
+                    this.style.transform = 'translateY(0) rotateX(0deg)';
+                }
+            });
+        });
+
+        // Strategic Metrics Animation
+        function animateMetrics() {
+            const metrics = document.querySelectorAll('.stat-number');
+            metrics.forEach((metric, index) => {
+                setTimeout(() => {
+                    metric.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        metric.style.transform = 'scale(1)';
+                    }, 200);
+                }, index * 100);
+            });
+        }
+
+        // Trigger metrics animation when about section is visible
+        const aboutSection = document.querySelector('#about');
+        const metricsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(animateMetrics, 1000);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (aboutSection) {
+            metricsObserver.observe(aboutSection);
+        }
+
+        // Mobile Menu Toggle (for future implementation)
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('mobile-active');
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            // ESC key to close any modals or reset states
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.active').forEach(el => {
+                    el.classList.remove('active');
+                });
+            }
+            
+            // Space or Enter to trigger CTA buttons
+            if ((e.key === ' ' || e.key === 'Enter') && e.target.classList.contains('cta-button')) {
+                e.preventDefault();
+                e.target.click();
+            }
+        });
+
+        // Performance Optimization
+        let ticking = false;
+        
+        function updateOnScroll() {
+            // Throttled scroll events for better performance
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    // Add any scroll-based animations here
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', updateOnScroll);
+
+        // Service Worker Registration (for future PWA features)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Register service worker when ready
+                console.log('Ready for PWA implementation');
+            });
+        }
+
+        // Strategic Business Analytics (placeholder for future implementation)
+        function trackStrategicEvent(eventName, eventData) {
+            // Track user interactions for business analytics
+            console.log(`Strategic Event: ${eventName}`, eventData);
+            
+            // Future: Send to analytics service
+            // Analytics.track(eventName, eventData);
+        }
+
+        // Track important business events
+        document.querySelectorAll('.order-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                trackStrategicEvent('Product Interest', {
+                    product: this.getAttribute('data-product'),
+                    timestamp: new Date().toISOString(),
+                    source: 'website'
+                });
+            });
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function() {
+            trackStrategicEvent('Partnership Inquiry', {
+                timestamp: new Date().toISOString(),
+                source: 'contact_form'
+            });
+        });
+
+        // Strategic Success Metrics
+        const businessMetrics = {
+            websiteVersion: '1.0.0',
+            launchDate: '2025-03-07',
+            registrationNumber: '202503070296',
+            strategicModules: 9,
+            productOfferings: 6,
+            deploymentZones: 6,
+            businessHours: '18:00-00:00',
+            strategicPlanning: '24/7'
+        };
+
+        // Display metrics in console for development
+        console.log('THE FAMOUS MARKET - Strategic Business Metrics:', businessMetrics);
+
+        // Easter Egg: Konami Code for Strategic Mode
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
+        document.addEventListener('keydown', function(e) {
+            konamiCode.push(e.keyCode);
+            
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                showNotification('🎯 STRATEGIC MODE ACTIVATED! Advanced analytics unlocked!');
+                document.body.style.filter = 'hue-rotate(45deg) saturate(1.5)';
+                
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                    showNotification('🚀 Strategic mode deactivated. Ready for business domination!');
+                }, 5000);
+                
+                konamiCode = [];
+            }
+        });
+
+        // Initialize Strategic Framework
+        console.log('🚀 THE FAMOUS MARKET - CORNMAN Strategic Framework Initialized');
+        console.log('📊 All systems operational. Ready for Malaysian street food domination.');
+    </script>
+</body>
+</html>
